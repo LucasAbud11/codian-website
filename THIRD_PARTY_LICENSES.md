@@ -1,9 +1,12 @@
 # Third-party licences (website)
 
-| Item | Version | Licence | Commercial use | Where |
-|---|---|---|---|---|
-| Inter (Rasmus Andersson) | 4.1 | SIL OFL 1.1 | Allowed | fonts/Inter-Variable-latin.woff2 (Latin subset; Inter has no Reserved Font Name) |
-| Source Serif 4 (Adobe) | 4.005 | SIL OFL 1.1, Reserved Font Name "Source" | Allowed | fonts/SourceSerif4Variable-Roman.ttf.woff (Adobe's own WOFF, unmodified, so the reserved name may be kept) |
-| GitHub Pages | n/a | GitHub Terms of Service | Allowed for a business landing page (not for SaaS or e-commerce) | hosting |
+| Item | Licence | Commercial use | Where |
+|---|---|---|---|
+| Bricolage Grotesque (Ateliertriay) | SIL OFL 1.1, no Reserved Font Name | Allowed | fonts/BricolageGrotesque-latin.woff2 (Latin subset) |
+| Instrument Sans (Instrument) | SIL OFL 1.1, no Reserved Font Name | Allowed | fonts/InstrumentSans-latin.woff2 (Latin subset) |
+| JetBrains Mono (JetBrains) | SIL OFL 1.1, no Reserved Font Name | Allowed | fonts/JetBrainsMono-latin.woff2 (Latin subset) |
+| Inter 4.1, Source Serif 4 | SIL OFL 1.1 | Allowed | Only as outlined paths inside the Codian logo and seal SVGs (no font files shipped) |
+| GitHub Pages | GitHub Terms of Service | Allowed for a business landing page | hosting |
 
-No analytics, trackers, cookies or third-party scripts are loaded by the page.
+Font files come from the google/fonts repository; licence texts sit next to each file in fonts/.
+No analytics, trackers, cookies or third-party scripts are loaded by the site. assets/site.js is our own (scroll reveal only).

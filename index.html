@@ -11,7 +11,10 @@
 <meta property="og:description" content="An independent 48-hour code check for software sellers, with a dated badge for your listing. Results stay private unless you publish them.">
 <meta property="og:url" content="https://getcodian.com/">
 <meta property="og:type" content="website">
-<link rel="preload" href="fonts/Inter-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/BricolageGrotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#08090c">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -20,7 +23,7 @@
 
 <header class="nav">
   <div class="wrap">
-    <a href="#top" aria-label="Codian home"><img src="assets/codian-logo.svg" alt="Codian" width="111" height="30"></a>
+    <a href="#top" aria-label="Codian home"><img src="assets/codian-logo-reverse.svg" alt="Codian" width="111" height="30"></a>
     <nav aria-label="Main">
       <a href="#how">How it works</a>
       <a href="#badge">The badge</a>
@@ -54,7 +57,7 @@
     <div class="hstack" aria-label="A sample Codian Verified badge in front of the report it summarizes">
       <div class="page"><img src="assets/report/verdict.webp" alt="Verdict page of the sample report" width="1105" height="1430" fetchpriority="high"></div>
       <div class="bcard">
-        <div class="bhead"><img src="assets/codian-logo.svg" alt="Codian" width="81" height="22"><span class="vpill"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Codian Verified</span></div>
+        <div class="bhead"><img src="assets/codian-logo-reverse.svg" alt="Codian" width="81" height="22"><span class="vpill"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Codian Verified</span></div>
         <div class="bbody">
           <div class="prod">nextjs/saas-starter</div>
           <div class="vrow"><img src="assets/seal-amber.svg" alt="Amber seal" width="76" height="76"><div><div class="vword amber">Amber</div><div class="vsub">1 High and 5 Medium findings, disclosed</div></div></div>
@@ -76,11 +79,11 @@
 
 <section>
   <div class="wrap">
-    <div class="head">
+    <div class="head" data-reveal>
       <div class="eyebrow">Why verify before you list</div>
       <h2>Buyers can&rsquo;t read your code. Give them something they can trust.</h2>
     </div>
-    <div class="why">
+    <div class="why" data-reveal>
       <div><div class="k">01</div><h3>Answer the question early</h3><p>Most buyers of small software businesses can&rsquo;t judge the code themselves. An independent check answers their biggest unknown before it slows the deal.</p></div>
       <div><div class="k">02</div><h3>Fix things on your schedule</h3><p>Find licence, security and dependency problems now, while you have time to fix them, not in the middle of a buyer&rsquo;s diligence.</p></div>
       <div><div class="k">03</div><h3>Stand out on the listing</h3><p>Revenue can already be verified. Code usually can&rsquo;t. A dated Codian Verified badge shows buyers someone independent looked.</p></div>
@@ -90,36 +93,36 @@
 
 <section id="how" class="alt">
   <div class="wrap">
-    <div class="head">
+    <div class="head" data-reveal>
       <div class="eyebrow">How it works</div>
       <h2>Three steps. Forty-eight hours.</h2>
     </div>
     <div class="steps">
-      <div class="step"><div class="n">1</div><h3>Send us a copy of the code</h3><p>We sign an NDA first. You send a copy of the repository, usually one git bundle file. We never need access to your servers or accounts.</p></div>
-      <div class="step"><div class="n">2</div><h3>We scan, build and run it</h3><p>Established open-source scanners find every candidate issue, then we build and run the project in an isolated sandbox. A person reviews every Critical and High finding.</p></div>
-      <div class="step"><div class="n">3</div><h3>You decide what&rsquo;s published</h3><p>You see the result first, privately. Green or Amber can go on your listing as a badge. Red stays private, with a fix list and a free re-check.</p></div>
+      <div class="step" data-reveal style="--d:0.00s"><div class="n">1</div><h3>Send us a copy of the code</h3><p>We sign an NDA first. You send a copy of the repository, usually one git bundle file. We never need access to your servers or accounts.</p></div>
+      <div class="step" data-reveal style="--d:0.08s"><div class="n">2</div><h3>We scan, build and run it</h3><p>Established open-source scanners find every candidate issue, then we build and run the project in an isolated sandbox. A person reviews every Critical and High finding.</p></div>
+      <div class="step" data-reveal style="--d:0.16s"><div class="n">3</div><h3>You decide what&rsquo;s published</h3><p>You see the result first, privately. Green or Amber can go on your listing as a badge. Red stays private, with a fix list and a free re-check.</p></div>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <div class="head c">
+    <div class="head c" data-reveal>
       <div class="eyebrow">Three possible results</div>
       <h2>What happens with each verdict.</h2>
       <p>The verdict follows fixed, published rules. <a href="criteria/">Read the verdict criteria</a>.</p>
     </div>
     <div class="outcomes">
-      <div class="oc g"><img src="assets/seal-green.svg" alt="Green seal" width="84" height="84" loading="lazy"><h3>Green</h3><p class="what">Badge, ready to publish</p><p>Nothing we found should worry a buyer. Your badge shows the date and commit checked, and is valid for 90 days from the check date.</p></div>
-      <div class="oc a"><img src="assets/seal-amber.svg" alt="Amber seal" width="84" height="84" loading="lazy"><h3>Amber</h3><p class="what">Badge, with issues disclosed</p><p>Issues a buyer should know about, listed openly. Fix them before you publish, or publish as is. Being upfront builds more trust than looking perfect.</p></div>
-      <div class="oc r"><img src="assets/seal-red.svg" alt="Red seal" width="84" height="84" loading="lazy"><h3>Red</h3><p class="what">Never published</p><p>Only you see it, with a private fix list. Fix the problems and get one free re-check within 30 days.</p></div>
+      <div class="oc g" data-reveal style="--d:0.00s"><img src="assets/seal-green.svg" alt="Green seal" width="84" height="84" loading="lazy"><h3>Green</h3><p class="what">Badge, ready to publish</p><p>Nothing we found should worry a buyer. Your badge shows the date and commit checked, and is valid for 90 days from the check date.</p></div>
+      <div class="oc a" data-reveal style="--d:0.08s"><img src="assets/seal-amber.svg" alt="Amber seal" width="84" height="84" loading="lazy"><h3>Amber</h3><p class="what">Badge, with issues disclosed</p><p>Issues a buyer should know about, listed openly. Fix them before you publish, or publish as is. Being upfront builds more trust than looking perfect.</p></div>
+      <div class="oc r" data-reveal style="--d:0.16s"><img src="assets/seal-red.svg" alt="Red seal" width="84" height="84" loading="lazy"><h3>Red</h3><p class="what">Never published</p><p>Only you see it, with a private fix list. Fix the problems and get one free re-check within 30 days.</p></div>
     </div>
   </div>
 </section>
 
 <section id="badge" class="alt">
   <div class="wrap explain">
-    <div class="listing" aria-label="Example of a badge on a marketplace listing">
+    <div class="listing" aria-label="Example of a badge on a marketplace listing" data-reveal>
       <div class="lab">Your listing, with the badge</div>
       <div class="sk" style="width:70%;height:16px"></div>
       <div class="sk" style="width:92%"></div>
@@ -149,31 +152,31 @@
 
 <section id="checks">
   <div class="wrap">
-    <div class="head">
+    <div class="head" data-reveal>
       <div class="eyebrow">What we check</div>
       <h2>The five areas buyers worry about.</h2>
       <p>For projects written in Python, JavaScript and TypeScript.</p>
     </div>
     <div class="checks">
-      <div class="check"><h3>Licences</h3><p>Open-source licences that could stop a buyer from owning, selling or relicensing the product.</p></div>
-      <div class="check"><h3>Security</h3><p>Leaked secrets and keys, known vulnerabilities and unsafe code patterns, ranked by whether they can actually be reached.</p></div>
-      <div class="check"><h3>Dependency health</h3><p>Abandoned, end-of-life or pre-release packages a buyer would have to replace.</p></div>
-      <div class="check"><h3>Seller dependency</h3><p>How much of the code only you understand, and who wrote and maintains it.</p></div>
-      <div class="check"><h3>Build and run</h3><p>Whether the project builds and starts from the code alone, without your laptop.</p></div>
-      <div class="check"><h3>Evidence, always</h3><p>Every finding points to a file and line, a commit, a published advisory or a build log. No evidence, no finding.</p></div>
+      <div class="check" data-reveal style="--d:0.00s"><h3>Licences</h3><p>Open-source licences that could stop a buyer from owning, selling or relicensing the product.</p></div>
+      <div class="check" data-reveal style="--d:0.08s"><h3>Security</h3><p>Leaked secrets and keys, known vulnerabilities and unsafe code patterns, ranked by whether they can actually be reached.</p></div>
+      <div class="check" data-reveal style="--d:0.16s"><h3>Dependency health</h3><p>Abandoned, end-of-life or pre-release packages a buyer would have to replace.</p></div>
+      <div class="check" data-reveal style="--d:0.00s"><h3>Seller dependency</h3><p>How much of the code only you understand, and who wrote and maintains it.</p></div>
+      <div class="check" data-reveal style="--d:0.08s"><h3>Build and run</h3><p>Whether the project builds and starts from the code alone, without your laptop.</p></div>
+      <div class="check" data-reveal style="--d:0.16s"><h3>Evidence, always</h3><p>Every finding points to a file and line, a commit, a published advisory or a build log. No evidence, no finding.</p></div>
     </div>
   </div>
 </section>
 
 <section id="pricing" class="alt">
   <div class="wrap">
-    <div class="head c">
+    <div class="head c" data-reveal>
       <div class="eyebrow">Pricing</div>
       <h2>Two options. Fixed prices.</h2>
       <p>No percentage of your sale, and no subscription.</p>
     </div>
     <div class="price">
-      <div class="pcard">
+      <div class="pcard" data-reveal style="--d:0.00s">
         <div class="lab">Codian Verified badge</div>
         <div class="amt">$249 <small>per check</small></div>
         <div class="sub">For listings under about $250K.</div>
@@ -185,7 +188,7 @@
         </ul>
         <a class="btn btn-ghost" href="mailto:lucas@getcodian.com?subject=Codian%20Verified&amp;body=Product%20or%20listing%20link%3A%0AWhere%20you%20plan%20to%20list%3A%0ARough%20asking%20price%3A%0ALanguage%20(Python%20%2F%20JavaScript%20%2F%20TypeScript)%3A%0AWhen%20you%20plan%20to%20list%3A%0A">Get the badge</a>
       </div>
-      <div class="pcard free">
+      <div class="pcard free" data-reveal style="--d:0.08s">
         <div class="badge">For larger deals</div>
         <div class="lab" style="color:var(--blue)">Codian full report</div>
         <div class="amt">$750 <small>per report</small></div>
@@ -212,8 +215,8 @@
       <a class="btn btn-primary" style="margin-top:12px" href="mailto:lucas@getcodian.com?subject=Codian%20pilot%20for%20our%20listings&amp;body=Brokerage%20or%20marketplace%3A%0AThe%20listing%20you%27d%20like%20checked%3A%0A">Talk to us about a pilot <span class="arr">&rarr;</span></a>
     </div>
     <div>
-      <div class="pbox" style="margin-bottom:18px"><h3>Brokers</h3><p>Your first deal is free: one full report on a software listing you&rsquo;re preparing now, with your seller&rsquo;s OK.</p></div>
-      <div class="pbox"><h3>Marketplaces</h3><p>Your first 5 listings are free. Pick them, and see whether buyers click the badge.</p></div>
+      <div class="pbox" style="margin-bottom:18px" data-reveal style="--d:0.00s"><h3>Brokers</h3><p>Your first deal is free: one full report on a software listing you&rsquo;re preparing now, with your seller&rsquo;s OK.</p></div>
+      <div class="pbox" data-reveal style="--d:0.08s"><h3>Marketplaces</h3><p>Your first 5 listings are free. Pick them, and see whether buyers click the badge.</p></div>
     </div>
   </div>
 </section>
@@ -232,11 +235,11 @@
 
 <section id="faq" class="alt">
   <div class="wrap">
-    <div class="head c">
+    <div class="head c" data-reveal>
       <div class="eyebrow">Questions</div>
       <h2>Straight answers.</h2>
     </div>
-    <div class="faq">
+    <div class="faq" data-reveal>
       <details><summary>Who sees my results?</summary><p>Only you, until you decide otherwise. You see the verdict and fix list first. A Green or Amber badge goes public only if you publish it. A Red result is never published.</p></details>
       <details><summary>You&rsquo;re paid by the seller. Why would a buyer trust it?</summary><p>Because you can&rsquo;t change what we find. The seller pays, but can&rsquo;t edit or excerpt the findings, and the badge says so. Every finding carries evidence a buyer&rsquo;s developer can check. If a badge is misused, for example shown after it expired or for a different version, we can withdraw it.</p></details>
       <details><summary>What happens to my code?</summary><p>We sign an NDA before we receive anything. The code is kept on one work computer, is never pushed to a code-hosting service, and is deleted within 7 days of delivery. We keep an anonymized summary of the findings (no code, no names) to improve our benchmarks.</p></details>
@@ -264,9 +267,10 @@
 <footer>
   <div class="wrap">
     <img src="assets/codian-logo-reverse.svg" alt="Codian" width="81" height="22">
-    <div>&copy; 2026 Codian &middot; <a href="mailto:lucas@getcodian.com">lucas@getcodian.com</a> &middot; <a href="criteria/">Verdict criteria</a> &middot; Set in Inter and Source Serif 4 (SIL Open Font License)</div>
+    <div>&copy; 2026 Codian &middot; <a href="mailto:lucas@getcodian.com">lucas@getcodian.com</a> &middot; <a href="criteria/">Verdict criteria</a> &middot; Set in Bricolage Grotesque, Instrument Sans and JetBrains Mono (SIL Open Font License)</div>
   </div>
 </footer>
 
+<script src="assets/site.js" defer></script>
 </body>
 </html>
