@@ -3,199 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Codian · Technical due diligence for small software acquisitions</title>
-<meta name="description" content="A 48-hour code review for buyers of SaaS businesses and apps. We build and run the code, check licences, security and dependencies, and give you a Green, Amber or Red verdict with evidence you can verify.">
+<title>Codian Verified · Independent code checks for software you're selling</title>
+<meta name="description" content="Codian Verified: an independent, 48-hour check of your software's code before you list it. Green and Amber results get a dated badge buyers can trust. Red results stay private, with a fix list and a free re-check.">
 <link rel="canonical" href="https://getcodian.com/">
 <link rel="icon" href="assets/codian-mark.svg" type="image/svg+xml">
-<meta property="og:title" content="Codian · Know what you're buying">
-<meta property="og:description" content="48-hour technical due diligence for buyers of small software businesses. Every finding comes with evidence you can verify.">
+<meta property="og:title" content="Codian Verified · Show buyers the code is sound">
+<meta property="og:description" content="An independent 48-hour code check for software sellers, with a dated badge for your listing. Results stay private unless you publish them.">
 <meta property="og:url" content="https://getcodian.com/">
 <meta property="og:type" content="website">
 <link rel="preload" href="fonts/Inter-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:"Inter";src:url("fonts/Inter-Variable-latin.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:"Source Serif 4";src:url("fonts/SourceSerif4Variable-Roman.ttf.woff") format("woff");font-weight:200 900;font-style:normal;font-display:swap}
-:root{
-  --ink:#14171c;--ink-2:#3d434d;--ink-3:#6b717c;--rule:#e4e6eb;--paper:#f7f8fa;--card:#fff;
-  --blue:#2f5bd3;--blue-dark:#2449ad;--blue-soft:#eaf0fd;--green:#1d6b47;--amber:#a8640c;--red:#a3271d;
-  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
-  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --shadow:0 1px 2px rgba(20,23,28,.05),0 8px 24px rgba(20,23,28,.07),0 32px 64px rgba(20,23,28,.08);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
-a{color:var(--blue)}
-img{max-width:100%}
-.wrap{max-width:1140px;margin:0 auto;padding:0 28px}
-h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.015em;line-height:1.08;margin:0}
-h2{font-size:clamp(32px,4.2vw,46px)}
-h3{font-size:21px;line-height:1.25}
-p{margin:0 0 1em}
-.eyebrow{font-size:12.5px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:16px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:8px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid transparent;transition:transform .15s,background .15s,border-color .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-1px)}
-.btn-primary{background:var(--blue);color:#fff;box-shadow:0 1px 2px rgba(47,91,211,.3),0 8px 20px rgba(47,91,211,.25)}
-.btn-primary:hover{background:var(--blue-dark);color:#fff}
-.btn-dark{background:var(--ink);color:#fff}
-.btn-dark:hover{background:#000;color:#fff}
-.btn-ghost{border-color:#cfd4dc;color:var(--ink);background:#fff}
-.btn-ghost:hover{border-color:var(--ink-3);color:var(--ink)}
-.btn .arr{transition:transform .15s}.btn:hover .arr{transform:translateX(3px)}
-:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-
-/* launch bar */
-.launch{background:var(--ink);color:#dfe3ea;font-size:14px;text-align:center;padding:9px 16px}
-.launch b{color:#fff;font-weight:600}
-.launch .pill{display:inline-block;background:var(--blue);color:#fff;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:99px;margin-right:10px;vertical-align:1px}
-.launch a{color:#9db4ff;text-decoration:none;font-weight:600;margin-left:8px}
-.launch a:hover{color:#fff}
-
-/* nav */
-header.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid rgba(228,230,235,.8)}
-header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
-header.nav img{height:30px;width:auto;display:block}
-header.nav nav{display:flex;gap:28px;align-items:center}
-header.nav nav a{color:var(--ink-2);text-decoration:none;font-size:15px;font-weight:500}
-header.nav nav a:hover{color:var(--ink)}
-header.nav nav a.btn{color:#fff;padding:10px 18px;font-size:15px}
-@media (max-width:860px){header.nav nav a:not(.btn){display:none}}
-
-/* hero */
-.hero{position:relative;overflow:hidden;padding:84px 0 110px;background:
-  radial-gradient(900px 520px at 85% 20%,rgba(47,91,211,.16),transparent 60%),
-  radial-gradient(700px 420px at 0% 100%,rgba(47,91,211,.08),transparent 60%),
-  linear-gradient(180deg,#f5f8ff 0%,#fff 100%)}
-.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(47,91,211,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(47,91,211,.06) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 70% 30%,#000 20%,transparent 70%);mask-image:radial-gradient(ellipse at 70% 30%,#000 20%,transparent 70%);pointer-events:none}
-.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-.hero h1{font-size:clamp(46px,7vw,84px);line-height:1.0;letter-spacing:-.03em;margin-bottom:26px}
-.hero h1 em{font-style:normal;color:var(--blue)}
-.hero .lede{font-size:20px;line-height:1.55;color:var(--ink-2);max-width:540px;margin-bottom:34px}
-.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
-.offer{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid #d6e0fb;border-radius:99px;padding:6px 14px 6px 6px;font-size:14px;color:var(--ink-2);margin-bottom:26px;box-shadow:0 2px 10px rgba(47,91,211,.08);text-decoration:none}
-.offer span{background:var(--blue-soft);color:var(--blue);font-weight:700;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px}
-.offer:hover{border-color:var(--blue);color:var(--ink)}
-.proof{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;padding:0;list-style:none;font-size:14.5px;color:var(--ink-2)}
-.proof li{display:flex;align-items:center;gap:8px}
-.proof li::before{content:"";width:8px;height:8px;background:var(--blue);border-radius:1px;flex:none}
-
-.stack{position:relative;height:620px}
-.stack .page{position:absolute;aspect-ratio:1105/1430;background:#fff;border-radius:6px;box-shadow:var(--shadow);overflow:hidden;border:1px solid rgba(20,23,28,.06)}
-.stack .page img{display:block;width:100%;height:100%}
-.stack .p2{width:430px;right:0;top:10px;transform:rotate(2deg)}
-.stack .p1{width:250px;left:0;bottom:0;transform:rotate(-5deg);z-index:2}
-.stack .tag{position:absolute;z-index:3;background:#fff;border:1px solid var(--rule);border-radius:10px;box-shadow:var(--shadow);padding:11px 15px;font-size:13.5px;line-height:1.35;color:var(--ink-2)}
-.stack .tag b{display:block;font-size:14.5px;color:var(--ink)}
-.stack .t1{right:-14px;bottom:40px}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
-@media (max-width:1000px){.hero .wrap{grid-template-columns:1fr}.stack{max-width:600px;margin:0 auto;width:100%}}
-@media (max-width:600px){.hero{padding:44px 0 60px}.stack{height:440px}.stack .p2{width:290px}.stack .p1{width:165px}.stack .t1{right:0;bottom:0}}
-
-/* sections */
-section{padding:112px 0}
-section.alt{background:var(--paper);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.head{max-width:680px;margin-bottom:56px}
-.head.c{margin-left:auto;margin-right:auto;text-align:center}
-.head p{color:var(--ink-2);font-size:19px;margin-top:18px}
-
-/* what you get */
-.get{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.gcard{background:#fff;border:1px solid var(--rule);border-radius:14px;overflow:hidden;transition:transform .2s,box-shadow .2s}
-.gcard:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-.gcard .shot{height:280px;overflow:hidden;background:linear-gradient(180deg,#eef2fb,#f7f8fa);padding:26px 26px 0;border-bottom:1px solid var(--rule)}
-.gcard .shot img{display:block;width:100%;height:auto;border-radius:4px 4px 0 0;box-shadow:0 4px 18px rgba(20,23,28,.12)}
-.gcard .body{padding:24px 26px 28px}
-.gcard h3{margin-bottom:8px}
-.gcard p{color:var(--ink-2);font-size:15.5px;margin:0}
-@media (max-width:900px){.get{grid-template-columns:1fr}}
-
-.seals{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:64px}
-.seal{display:flex;gap:18px;align-items:center}
-.seal img{width:92px;height:92px;flex:none}
-.seal h3{font-size:20px;margin-bottom:4px}
-.seal p{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.5}
-.seal.g h3{color:var(--green)}.seal.a h3{color:var(--amber)}.seal.r h3{color:var(--red)}
-@media (max-width:900px){.seals{grid-template-columns:1fr}}
-
-/* how */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;position:relative}
-.steps::before{content:"";position:absolute;top:22px;left:44px;right:calc((100% - 80px)/3);height:1px;background:linear-gradient(90deg,var(--blue),#c9d6f7)}
-.step .n{position:relative;width:44px;height:44px;border-radius:50%;background:#fff;border:1.5px solid var(--blue);color:var(--blue);display:grid;place-items:center;font-weight:700;font-size:15px;margin-bottom:22px}
-.step h3{margin-bottom:10px}
-.step p{color:var(--ink-2);font-size:16px;margin:0}
-@media (max-width:860px){.steps{grid-template-columns:1fr}.steps::before{display:none}}
-
-/* checks */
-.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.check{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:26px 26px 24px}
-.check h3{font-size:19px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
-.check h3::before{content:"";width:10px;height:10px;background:var(--blue);border-radius:2px}
-.check p{color:var(--ink-2);font-size:15.5px;margin:0}
-@media (max-width:900px){.checks{grid-template-columns:1fr}}
-.later{margin-top:26px;font-size:15px;color:var(--ink-3)}
-
-/* evidence band */
-.band{background:radial-gradient(800px 400px at 90% 0%,rgba(47,91,211,.35),transparent 60%),var(--ink);color:#c9ced6}
-.band h2{color:#fff}
-.band .eyebrow{color:#9db4ff}
-.evidence{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.evidence p{font-size:18px}
-.evidence pre{margin:0;background:rgba(0,0,0,.35);color:#d7dae0;border-radius:12px;padding:26px;font-family:var(--mono);font-size:13.5px;line-height:1.75;overflow-x:auto;border:1px solid rgba(255,255,255,.1)}
-.evidence pre .k{color:#9db4ff}.evidence pre .a{color:#e6b363}.evidence pre .d{color:#7d8491}
-@media (max-width:860px){.evidence{grid-template-columns:1fr}}
-
-/* pricing */
-.price{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:960px;margin:0 auto}
-.pcard{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:38px;position:relative}
-.pcard.free{border:2px solid var(--blue);box-shadow:0 20px 50px rgba(47,91,211,.15)}
-.pcard .badge{position:absolute;top:-14px;left:38px;background:var(--blue);color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:99px}
-.pcard .lab{font-size:13px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
-.pcard .amt{font-family:var(--serif);font-size:60px;font-weight:600;line-height:1;margin:16px 0 8px;letter-spacing:-.02em}
-.pcard .amt small{font-family:var(--sans);font-size:16px;font-weight:400;color:var(--ink-3);letter-spacing:0}
-.pcard .sub{color:var(--ink-3)}
-.pcard ul{list-style:none;padding:0;margin:22px 0 30px}
-.pcard li{padding:9px 0 9px 28px;position:relative;color:var(--ink-2);border-top:1px solid #eef0f3}
-.pcard li::before{content:"";position:absolute;left:2px;top:17px;width:12px;height:7px;border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg)}
-.pcard .btn{width:100%;justify-content:center}
-@media (max-width:760px){.price{grid-template-columns:1fr}}
-
-/* faq */
-.faq{max-width:800px;margin:0 auto}
-.faq details{border-bottom:1px solid var(--rule)}
-.faq summary{cursor:pointer;list-style:none;padding:22px 36px 22px 0;font-weight:600;font-size:18px;position:relative}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";position:absolute;right:6px;top:17px;font-size:26px;font-weight:300;color:var(--blue)}
-.faq details[open] summary::after{content:"\2212"}
-.faq details p{color:var(--ink-2);margin:0 0 22px}
-
-/* final cta */
-.final{background:radial-gradient(700px 360px at 50% 0%,rgba(47,91,211,.45),transparent 65%),var(--ink);color:#c9ced6;text-align:center;padding:120px 0}
-.final h2{color:#fff;font-size:clamp(36px,5vw,58px);margin-bottom:18px}
-.final p{max-width:560px;margin:0 auto 34px;font-size:18px}
-.final .eyebrow{color:#9db4ff}
-.final .small{font-size:14px;color:#8d94a0;margin-top:22px}
-.final .small a{color:#c9ced6}
-
-footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.08);padding:30px 0 40px;font-size:14px;color:#8d94a0}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
-footer img{height:22px}
-footer a{color:#aab0ba}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
-<div class="launch"><span class="pill">Launch offer</span>Our first <b>3 reports are free</b> in exchange for honest feedback.<a href="#pricing">See how &rarr;</a></div>
+<div class="launch"><span class="pill">Launch pilot</span>Brokers and marketplaces: <b>your first listings are checked free.</b><a href="#partners">See the pilot &rarr;</a></div>
 
 <header class="nav">
   <div class="wrap">
     <a href="#top" aria-label="Codian home"><img src="assets/codian-logo.svg" alt="Codian" width="111" height="30"></a>
     <nav aria-label="Main">
-      <a href="#get">The report</a>
       <a href="#how">How it works</a>
+      <a href="#badge">The badge</a>
       <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
-      <a class="btn btn-primary" href="mailto:lucas@getcodian.com?subject=Free%20Codian%20report&amp;body=Listing%20link%20(or%20short%20description)%3A%0AAsking%20price%3A%0ALanguage%20(Python%20%2F%20JavaScript%20%2F%20TypeScript)%3A%0AWhen%20do%20you%20need%20the%20report%3F%3A%0A">Get a free report</a>
+      <a href="#partners">For brokers</a>
+      <a href="#buyers">Buying?</a>
+      <a class="btn btn-primary" href="mailto:lucas@getcodian.com?subject=Codian%20Verified&amp;body=Product%20or%20listing%20link%3A%0AWhere%20you%20plan%20to%20list%3A%0ARough%20asking%20price%3A%0ALanguage%20(Python%20%2F%20JavaScript%20%2F%20TypeScript)%3A%0AWhen%20you%20plan%20to%20list%3A%0A">Get verified</a>
     </nav>
   </div>
 </header>
@@ -205,43 +37,53 @@ footer a{color:#aab0ba}
 <div class="hero">
   <div class="wrap">
     <div>
-      <a class="offer" href="#pricing"><span>Now launching</span>First 3 reports free &rarr;</a>
-      <h1>Know what you&rsquo;re <em>buying.</em></h1>
-      <p class="lede">Technical due diligence for buyers of SaaS businesses and apps. In 48 hours we build and run the code, check licences, security and dependencies, and hand you a Green, Amber or Red verdict, with evidence for every finding.</p>
+      <a class="offer" href="#pricing"><span>Codian Verified</span>For software sellers &rarr;</a>
+      <h1>Verified code for the software you&rsquo;re <em>selling.</em></h1>
+      <p class="lede">Show buyers the code is sound before they ask. In 48 hours we build and run your code, check it independently, and give you a dated badge for your listing, with evidence behind every finding.</p>
+      <div class="private"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2" fill="#2f5bd3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="#2f5bd3" stroke-width="2"/></svg><div><b>Results are private to you.</b><span>Nothing is published unless you choose to publish it. A Red result is never published.</span></div></div>
       <div class="ctas">
-        <a class="btn btn-primary" href="mailto:lucas@getcodian.com?subject=Free%20Codian%20report&amp;body=Listing%20link%20(or%20short%20description)%3A%0AAsking%20price%3A%0ALanguage%20(Python%20%2F%20JavaScript%20%2F%20TypeScript)%3A%0AWhen%20do%20you%20need%20the%20report%3F%3A%0A">Get a free report <span class="arr">&rarr;</span></a>
-        <a class="btn btn-ghost" href="https://drive.google.com/file/d/1BZW3o-PrcGZKmVSJBhsskZcqocOa4WUx/view" target="_blank" rel="noopener">Read the sample report</a>
+        <a class="btn btn-primary" href="mailto:lucas@getcodian.com?subject=Codian%20Verified&amp;body=Product%20or%20listing%20link%3A%0AWhere%20you%20plan%20to%20list%3A%0ARough%20asking%20price%3A%0ALanguage%20(Python%20%2F%20JavaScript%20%2F%20TypeScript)%3A%0AWhen%20you%20plan%20to%20list%3A%0A">Get verified <span class="arr">&rarr;</span></a>
+        <a class="btn btn-ghost" href="verified/sample/">See a sample badge</a>
       </div>
       <ul class="proof">
         <li>48 hours, or it&rsquo;s free</li>
-        <li>Human review of every serious finding</li>
-        <li>NDA with buyer and seller</li>
+        <li>Dated, tied to the exact commit</li>
+        <li>A person reviews every serious finding</li>
       </ul>
     </div>
-    <div class="stack" aria-label="Pages from the sample report">
-      <div class="page p1"><img src="assets/report/cover.webp" alt="Sample report cover with the Codian Reviewed seal, verdict Amber" width="1105" height="1430"></div>
-      <div class="page p2"><img src="assets/report/verdict.webp" alt="Sample report verdict page: Amber, one High and four Medium top issues" width="1105" height="1430" fetchpriority="high"></div>
-      <div class="tag t1"><b><span class="dot" style="background:var(--amber)"></span>Verdict: Amber</b>Real sample: 1 High, 5 Medium</div>
+    <div class="hstack" aria-label="A sample Codian Verified badge in front of the report it summarizes">
+      <div class="page"><img src="assets/report/verdict.webp" alt="Verdict page of the sample report" width="1105" height="1430" fetchpriority="high"></div>
+      <div class="bcard">
+        <div class="bhead"><img src="assets/codian-logo.svg" alt="Codian" width="81" height="22"><span class="vpill"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Codian Verified</span></div>
+        <div class="bbody">
+          <div class="prod">nextjs/saas-starter</div>
+          <div class="vrow"><img src="assets/seal-amber.svg" alt="Amber seal" width="76" height="76"><div><div class="vword amber">Amber</div><div class="vsub">1 High and 5 Medium findings, disclosed</div></div></div>
+          <dl class="meta"><dt>Checked</dt><dd>2026-12-09</dd><dt>Commit</dt><dd>6e33e58b1e55</dd><dt>Valid until</dt><dd>2027-03-09 or next release</dd></dl>
+          <ul class="mods">
+            <li>Licences <span class="st clear">Clear</span></li>
+            <li>Security <span class="st issue">Issue</span></li>
+            <li>Dependency health <span class="st clear">Clear</span></li>
+            <li>Seller dependency <span class="st clear">Clear</span></li>
+            <li>Build and run <span class="st watch">Watch</span></li>
+          </ul>
+        </div>
+        <div class="bfoot">Paid for by the seller. Findings are not edited by the seller.</div>
+      </div>
+      <div class="tag"><b>Real sample</b>A public SaaS starter template</div>
     </div>
   </div>
 </div>
 
-<section id="get">
+<section>
   <div class="wrap">
-    <div class="head c">
-      <div class="eyebrow">What you get</div>
-      <h2>A report you can act on before you sign.</h2>
-      <p>These pages come straight from our sample report on a public SaaS starter template. Your report looks the same, but about your deal.</p>
+    <div class="head">
+      <div class="eyebrow">Why verify before you list</div>
+      <h2>Buyers can&rsquo;t read your code. Give them something they can trust.</h2>
     </div>
-    <div class="get">
-      <div class="gcard"><div class="shot"><img src="assets/report/verdict.webp" alt="Verdict page" loading="lazy" width="1105" height="1430"></div><div class="body"><h3>A one-page verdict</h3><p>Green, Amber or Red, why, and the top issues to fix or price in, with what each one costs you in effort.</p></div></div>
-      <div class="gcard"><div class="shot"><img src="assets/report/scorecard.webp" alt="Module scorecard page" loading="lazy" width="1105" height="1430"></div><div class="body"><h3>A scorecard by area</h3><p>Licences, security, dependencies, seller dependency, and build and run, each marked Clear, Watch or Issue.</p></div></div>
-      <div class="gcard"><div class="shot"><img src="assets/report/finding.webp" alt="Detailed findings page" loading="lazy" width="1105" height="1430"></div><div class="body"><h3>Evidence for every finding</h3><p>The exact package, file, advisory or log behind each finding, so your developer can verify it in minutes.</p></div></div>
-    </div>
-    <div class="seals">
-      <div class="seal g"><img src="assets/seal-green.svg" alt="Green seal" width="92" height="92" loading="lazy"><div><h3>Green</h3><p>Nothing we found should change the deal.</p></div></div>
-      <div class="seal a"><img src="assets/seal-amber.svg" alt="Amber seal" width="92" height="92" loading="lazy"><div><h3>Amber</h3><p>Issues to resolve or price in before closing.</p></div></div>
-      <div class="seal r"><img src="assets/seal-red.svg" alt="Red seal" width="92" height="92" loading="lazy"><div><h3>Red</h3><p>Something serious enough to settle before you sign.</p></div></div>
+    <div class="why">
+      <div><div class="k">01</div><h3>Answer the question early</h3><p>Most buyers of small software businesses can&rsquo;t judge the code themselves. An independent check answers their biggest unknown before it slows the deal.</p></div>
+      <div><div class="k">02</div><h3>Fix things on your schedule</h3><p>Find licence, security and dependency problems now, while you have time to fix them, not in the middle of a buyer&rsquo;s diligence.</p></div>
+      <div><div class="k">03</div><h3>Stand out on the listing</h3><p>Revenue can already be verified. Code usually can&rsquo;t. A dated Codian Verified badge shows buyers someone independent looked.</p></div>
     </div>
   </div>
 </section>
@@ -253,9 +95,53 @@ footer a{color:#aab0ba}
       <h2>Three steps. Forty-eight hours.</h2>
     </div>
     <div class="steps">
-      <div class="step"><div class="n">1</div><h3>You get us the code</h3><p>We sign an NDA with you and the seller. The seller sends a copy of the repository, usually one git bundle file. No access to their servers or accounts is needed.</p></div>
+      <div class="step"><div class="n">1</div><h3>Send us a copy of the code</h3><p>We sign an NDA first. You send a copy of the repository, usually one git bundle file. We never need access to your servers or accounts.</p></div>
       <div class="step"><div class="n">2</div><h3>We scan, build and run it</h3><p>Established open-source scanners find every candidate issue, then we build and run the project in an isolated sandbox. A person reviews every Critical and High finding.</p></div>
-      <div class="step"><div class="n">3</div><h3>You get the verdict</h3><p>Within 48 hours you receive the PDF: a one-page verdict, a scorecard, and each finding with what it means for the deal and the evidence behind it.</p></div>
+      <div class="step"><div class="n">3</div><h3>You decide what&rsquo;s published</h3><p>You see the result first, privately. Green or Amber can go on your listing as a badge. Red stays private, with a fix list and a free re-check.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head c">
+      <div class="eyebrow">Three possible results</div>
+      <h2>What happens with each verdict.</h2>
+    </div>
+    <div class="outcomes">
+      <div class="oc g"><img src="assets/seal-green.svg" alt="Green seal" width="84" height="84" loading="lazy"><h3>Green</h3><p class="what">Badge, ready to publish</p><p>Nothing we found should worry a buyer. Your badge shows the date and commit checked, and is valid for 90 days or until your next release.</p></div>
+      <div class="oc a"><img src="assets/seal-amber.svg" alt="Amber seal" width="84" height="84" loading="lazy"><h3>Amber</h3><p class="what">Badge, with issues disclosed</p><p>Issues a buyer should know about, listed openly. Fix them before you publish, or publish as is. Being upfront builds more trust than looking perfect.</p></div>
+      <div class="oc r"><img src="assets/seal-red.svg" alt="Red seal" width="84" height="84" loading="lazy"><h3>Red</h3><p class="what">Never published</p><p>Only you see it, with a private fix list. Fix the problems and get one free re-check within 30 days.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="badge" class="alt">
+  <div class="wrap explain">
+    <div class="listing" aria-label="Example of a badge on a marketplace listing">
+      <div class="lab">Your listing, with the badge</div>
+      <div class="sk" style="width:70%;height:16px"></div>
+      <div class="sk" style="width:92%"></div>
+      <div class="sk" style="width:84%"></div>
+      <div class="sk" style="width:60%"></div>
+      <div class="badges">
+        <span class="chip"><span class="dot" style="background:#9aa1ad"></span>Revenue verified</span>
+        <a class="chip cv" href="verified/sample/"><img src="assets/seal-amber.svg" alt="" width="18" height="18">Codian Verified &middot; Amber &middot; Dec 2026</a>
+      </div>
+      <div class="sk" style="width:88%;margin-top:14px"></div>
+      <div class="sk" style="width:76%"></div>
+    </div>
+    <div>
+      <div class="eyebrow">The badge</div>
+      <h2>One click shows a buyer what we checked.</h2>
+      <ul class="ticks">
+        <li>The verdict, and a summary for each of the five areas</li>
+        <li>The date and the exact commit we checked</li>
+        <li>Valid for 90 days or until your next release, whichever comes first</li>
+        <li>No secrets, file paths or code are shown</li>
+        <li>States plainly that you paid for it and couldn&rsquo;t edit the findings</li>
+      </ul>
+      <a class="btn btn-ghost" href="verified/sample/">Open the sample badge page</a>
     </div>
   </div>
 </section>
@@ -264,38 +150,17 @@ footer a{color:#aab0ba}
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">What we check</div>
-      <h2>The five areas that change a deal.</h2>
+      <h2>The five areas buyers worry about.</h2>
       <p>For projects written in Python, JavaScript and TypeScript.</p>
     </div>
     <div class="checks">
-      <div class="check"><h3>Licences</h3><p>Open-source licences that could stop you from selling, closing or relicensing the product.</p></div>
-      <div class="check"><h3>Security</h3><p>Leaked secrets and keys, known vulnerabilities, and unsafe code patterns, ranked by whether they can actually be reached.</p></div>
-      <div class="check"><h3>Dependency health</h3><p>Abandoned, end-of-life or pre-release packages you would inherit and have to replace.</p></div>
-      <div class="check"><h3>Seller dependency</h3><p>How much of the code only the seller understands, and who actually wrote and maintains it.</p></div>
-      <div class="check"><h3>Build and run</h3><p>Whether the project builds and starts from the code you are buying, without the seller&rsquo;s laptop.</p></div>
-      <div class="check"><h3>The verdict</h3><p>All of it rolled into one page: Green, Amber or Red, and the few findings that matter most for your deal.</p></div>
+      <div class="check"><h3>Licences</h3><p>Open-source licences that could stop a buyer from owning, selling or relicensing the product.</p></div>
+      <div class="check"><h3>Security</h3><p>Leaked secrets and keys, known vulnerabilities and unsafe code patterns, ranked by whether they can actually be reached.</p></div>
+      <div class="check"><h3>Dependency health</h3><p>Abandoned, end-of-life or pre-release packages a buyer would have to replace.</p></div>
+      <div class="check"><h3>Seller dependency</h3><p>How much of the code only you understand, and who wrote and maintains it.</p></div>
+      <div class="check"><h3>Build and run</h3><p>Whether the project builds and starts from the code alone, without your laptop.</p></div>
+      <div class="check"><h3>Evidence, always</h3><p>Every finding points to a file and line, a commit, a published advisory or a build log. No evidence, no finding.</p></div>
     </div>
-    
-    <p class="later">Coming next: claims versus reality, third-party service risk, AI-written code, maintainability and infrastructure cost.</p>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap evidence">
-    <div>
-      <div class="eyebrow">Our one rule</div>
-      <h2>No evidence, no finding.</h2>
-      <p style="margin-top:20px">Every finding points to something you or your developer can check: a file and line, a commit, a published advisory or a build log. If we can&rsquo;t show it, we don&rsquo;t report it.</p>
-    </div>
-<pre aria-label="Example finding from the sample report"><span class="d"># from the sample report</span>
-<span class="k">severity</span>  <span class="a">High</span>
-<span class="k">finding</span>   next 15.6.0-canary.59 has 4 publicly
-          known security holes (worst 7.5/10)
-<span class="k">evidence</span>  package.json, pnpm-lock.yaml
-          GHSA-5j59-xgg2-r9c4 and 3 more
-<span class="k">do this</span>   upgrade to 16.1.5 or later, or
-          price it into the deal
-<span class="k">reviewed</span>  by a person, before delivery</pre>
   </div>
 </section>
 
@@ -303,82 +168,92 @@ footer a{color:#aab0ba}
   <div class="wrap">
     <div class="head c">
       <div class="eyebrow">Pricing</div>
-      <h2>One fixed price. No percentage of the deal.</h2>
+      <h2>Two options. Fixed prices.</h2>
+      <p>No percentage of your sale, and no subscription.</p>
     </div>
     <div class="price">
       <div class="pcard">
-        <div class="lab">Per report</div>
-        <div class="amt">$750 <small>per deal</small></div>
-        <div class="sub">For acquisitions up to $5M.</div>
+        <div class="lab">Codian Verified badge</div>
+        <div class="amt">$249 <small>per check</small></div>
+        <div class="sub">For listings under about $250K.</div>
         <ul>
-          <li>Delivered in 48 hours, or the report is free</li>
-          <li>One-page verdict, scorecard and full findings</li>
+          <li>Public badge page for your listing</li>
+          <li>Private fix list for you</li>
           <li>Every Critical and High finding reviewed by a person</li>
-          <li>NDA with buyer and seller</li>
+          <li>Red stays private, with one free re-check within 30 days</li>
         </ul>
-        <a class="btn btn-ghost" href="mailto:lucas@getcodian.com?subject=Codian%20report">Order a report</a>
+        <a class="btn btn-ghost" href="mailto:lucas@getcodian.com?subject=Codian%20Verified&amp;body=Product%20or%20listing%20link%3A%0AWhere%20you%20plan%20to%20list%3A%0ARough%20asking%20price%3A%0ALanguage%20(Python%20%2F%20JavaScript%20%2F%20TypeScript)%3A%0AWhen%20you%20plan%20to%20list%3A%0A">Get the badge</a>
       </div>
       <div class="pcard free">
-        <div class="badge">Launch offer</div>
-        <div class="lab" style="color:var(--blue)">First three buyers</div>
-        <div class="amt">Free</div>
-        <div class="sub">The same report, at no cost.</div>
+        <div class="badge">For larger deals</div>
+        <div class="lab" style="color:var(--blue)">Codian full report</div>
+        <div class="amt">$750 <small>per report</small></div>
+        <div class="sub">For listings above about $250K, or any broker deal.</div>
         <ul>
-          <li>A short feedback form after delivery</li>
-          <li>One question 30 days later: how did the deal go?</li>
-          <li>No card, no catch</li>
+          <li>Everything in the badge</li>
+          <li>The full report, about 10 pages, to share with buyers under NDA</li>
+          <li>Every finding reviewed by a person</li>
+          <li>Delivered in 48 hours, or it&rsquo;s free</li>
         </ul>
-        <a class="btn btn-primary" href="mailto:lucas@getcodian.com?subject=Free%20Codian%20report&amp;body=Listing%20link%20(or%20short%20description)%3A%0AAsking%20price%3A%0ALanguage%20(Python%20%2F%20JavaScript%20%2F%20TypeScript)%3A%0AWhen%20do%20you%20need%20the%20report%3F%3A%0A">Claim a free report <span class="arr">&rarr;</span></a>
+        <a class="btn btn-primary" href="mailto:lucas@getcodian.com?subject=Codian%20Verified&amp;body=Product%20or%20listing%20link%3A%0AWhere%20you%20plan%20to%20list%3A%0ARough%20asking%20price%3A%0ALanguage%20(Python%20%2F%20JavaScript%20%2F%20TypeScript)%3A%0AWhen%20you%20plan%20to%20list%3A%0A">Get the full report <span class="arr">&rarr;</span></a>
       </div>
+    </div>
+    <p style="text-align:center;margin-top:30px"><a href="https://drive.google.com/file/d/1BZW3o-PrcGZKmVSJBhsskZcqocOa4WUx/view" target="_blank" rel="noopener">Read a sample full report (PDF)</a></p>
+  </div>
+</section>
+
+<section id="partners" class="band">
+  <div class="wrap partners">
+    <div>
+      <div class="eyebrow">For brokers and marketplaces</div>
+      <h2>Give your listings a code check buyers can trust.</h2>
+      <p style="margin-top:20px;font-size:18px">We work with the people who already represent sellers. Results go to the seller first, and nothing is published without their OK, so there&rsquo;s no risk to your listing.</p>
+      <a class="btn btn-primary" style="margin-top:12px" href="mailto:lucas@getcodian.com?subject=Codian%20pilot%20for%20our%20listings&amp;body=Brokerage%20or%20marketplace%3A%0AThe%20listing%20you%27d%20like%20checked%3A%0A">Talk to us about a pilot <span class="arr">&rarr;</span></a>
+    </div>
+    <div>
+      <div class="pbox" style="margin-bottom:18px"><h3>Brokers</h3><p>Your first deal is free: one full report on a software listing you&rsquo;re preparing now, with your seller&rsquo;s OK.</p></div>
+      <div class="pbox"><h3>Marketplaces</h3><p>Your first 5 listings are free. Pick them, and see whether buyers click the badge.</p></div>
     </div>
   </div>
 </section>
 
-<section id="faq">
+<div class="buyer" id="buyers">
+  <div class="wrap">
+    <div>
+      <h3>Buying a software business?</h3>
+      <p>We do buyer-side reviews too: the same checks, a full report for you, $750 in 48 hours.</p>
+    </div>
+    <div class="ctas">
+      <a class="btn btn-ghost" href="mailto:lucas@getcodian.com?subject=Buyer-side%20Codian%20report&amp;body=Listing%20link%3A%0AAsking%20price%3A%0ALanguage%3A%0AWhen%20do%20you%20need%20it%3F%3A%0A">Ask about a buyer review</a>
+    </div>
+  </div>
+</div>
+
+<section id="faq" class="alt">
   <div class="wrap">
     <div class="head c">
       <div class="eyebrow">Questions</div>
       <h2>Straight answers.</h2>
     </div>
     <div class="faq">
-      <details>
-        <summary>Who is this for?</summary>
-        <p>People buying a SaaS product or app, typically between $50K and $5M, who want an independent look at the code before they close. It works for first-time buyers and for operators who already own several products.</p>
-      </details>
-      <details>
-        <summary>What happens to the seller&rsquo;s code?</summary>
-        <p>We sign an NDA with the buyer and the seller before we receive anything. The code is kept on one work computer, is never pushed to a code-hosting service, and is deleted within 7 days of delivering the report. We keep an anonymized summary of the findings (no code, no names) to improve our benchmarks.</p>
-      </details>
-      <details>
-        <summary>Do you use AI?</summary>
-        <p>Yes, in one step, and we&rsquo;d rather tell you than have you guess. Scanners find the issues. An AI model (Anthropic&rsquo;s Claude, through its commercial API) then cross-checks each finding, which means short excerpts of the code are sent to Anthropic. Anthropic deletes API inputs and outputs within 30 days by default and does not train its models on them. A person reviews every Critical and High finding before you see it.</p>
-      </details>
-      <details>
-        <summary>What if you miss the 48 hours?</summary>
-        <p>The report is free. The clock starts when we have the code and a signed NDA.</p>
-      </details>
-      <details>
-        <summary>Which languages do you support?</summary>
-        <p>Python, JavaScript and TypeScript today. If your deal is in another language, email us anyway and we&rsquo;ll tell you honestly whether we can help.</p>
-      </details>
-      <details>
-        <summary>Does this replace legal or financial due diligence?</summary>
-        <p>No. We only look at the code and what it depends on. Revenue, contracts, traffic and the business itself are outside our scope. The report is an informed opinion based on the evidence we found, not a warranty that the code has no other problems.</p>
-      </details>
-      <details>
-        <summary>Can a seller order a report?</summary>
-        <p>Not yet. For now we work for buyers. Seller-side &ldquo;code verified&rdquo; reports are planned.</p>
-      </details>
+      <details><summary>Who sees my results?</summary><p>Only you, until you decide otherwise. You see the verdict and fix list first. A Green or Amber badge goes public only if you publish it. A Red result is never published.</p></details>
+      <details><summary>You&rsquo;re paid by the seller. Why would a buyer trust it?</summary><p>Because you can&rsquo;t change what we find. The seller pays, but can&rsquo;t edit or excerpt the findings, and the badge says so. Every finding carries evidence a buyer&rsquo;s developer can check. If a badge is misused, for example shown after it expired or for a different version, we can withdraw it.</p></details>
+      <details><summary>What happens to my code?</summary><p>We sign an NDA before we receive anything. The code is kept on one work computer, is never pushed to a code-hosting service, and is deleted within 7 days of delivery. We keep an anonymized summary of the findings (no code, no names) to improve our benchmarks.</p></details>
+      <details><summary>Do you use AI?</summary><p>Yes, in one step. Scanners find the issues, then an AI model (Anthropic&rsquo;s Claude, through its commercial API) cross-checks each one, so short excerpts of the code are sent to Anthropic. Anthropic deletes API inputs and outputs within 30 days by default and does not train its models on them. A person reviews every serious finding.</p></details>
+      <details><summary>How long is a badge valid?</summary><p>90 days, or until you ship a new release, whichever comes first. It shows the date and the exact commit we checked, so buyers know which version it covers.</p></details>
+      <details><summary>What if we get Red?</summary><p>Nothing is published. You get a private fix list showing what to change and roughly how much work each item is. Fix it, and we re-check once for free within 30 days.</p></details>
+      <details><summary>Which languages do you support?</summary><p>Python, JavaScript and TypeScript today. If your product uses something else, email us and we&rsquo;ll tell you honestly whether we can help.</p></details>
+      <details><summary>Does this replace a buyer&rsquo;s due diligence?</summary><p>No. We only look at the code and what it depends on, not revenue, contracts or traffic. A badge is an independent opinion based on the evidence we found, not a warranty.</p></details>
     </div>
   </div>
 </section>
 
 <section class="final" id="contact">
   <div class="wrap">
-    <div class="eyebrow">Codian</div>
-    <h2>We sign off before you sign.</h2>
-    <p>Tell us about the deal you&rsquo;re looking at. You&rsquo;ll hear back from Lucas Abud, Codian&rsquo;s founder, usually the same day.</p>
-    <a class="btn btn-primary" href="mailto:lucas@getcodian.com?subject=Free%20Codian%20report&amp;body=Listing%20link%20(or%20short%20description)%3A%0AAsking%20price%3A%0ALanguage%20(Python%20%2F%20JavaScript%20%2F%20TypeScript)%3A%0AWhen%20do%20you%20need%20the%20report%3F%3A%0A">Get a free report <span class="arr">&rarr;</span></a>
+    <div class="eyebrow">Codian Verified</div>
+    <h2>Sell with proof, not promises.</h2>
+    <p>Tell us what you&rsquo;re selling and when you plan to list. You&rsquo;ll hear back from Lucas Abud, Codian&rsquo;s founder, usually the same day.</p>
+    <a class="btn btn-primary" href="mailto:lucas@getcodian.com?subject=Codian%20Verified&amp;body=Product%20or%20listing%20link%3A%0AWhere%20you%20plan%20to%20list%3A%0ARough%20asking%20price%3A%0ALanguage%20(Python%20%2F%20JavaScript%20%2F%20TypeScript)%3A%0AWhen%20you%20plan%20to%20list%3A%0A">Get verified <span class="arr">&rarr;</span></a>
     <div class="small">or write to <a href="mailto:lucas@getcodian.com">lucas@getcodian.com</a></div>
   </div>
 </section>
