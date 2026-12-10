@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verdict criteria · How Codian decides Green, Amber and Red</title>
+<meta name="description" content="The fixed rules Codian uses to decide whether a code check is Green, Amber or Red, and how each finding's severity is set.">
+<link rel="canonical" href="https://getcodian.com/criteria/">
+<link rel="icon" href="../assets/codian-mark.svg" type="image/svg+xml">
+<meta property="og:title" content="Codian Verified · Show buyers the code is sound">
+<meta property="og:description" content="An independent 48-hour code check for software sellers, with a dated badge for your listing. Results stay private unless you publish them.">
+<meta property="og:url" content="https://getcodian.com/">
+<meta property="og:type" content="website">
+<link rel="preload" href="../fonts/Inter-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a href="../" aria-label="Codian home"><img src="../assets/codian-logo.svg" alt="Codian" width="111" height="30"></a>
+    <nav aria-label="Main"><a href="../#how">How it works</a><a href="../#pricing">Pricing</a><a href="../verified/sample/">Sample badge</a><a class="btn btn-primary" href="mailto:lucas@getcodian.com?subject=Codian%20Verified">Get verified</a></nav>
+  </div>
+</header>
+<main class="crit">
+  <div class="wrap">
+    <div class="eyebrow">Verdict criteria &middot; version 1.0, effective 2026-12-10</div>
+    <h1>How we decide Green, Amber and Red.</h1>
+    <p class="lede">Every Codian check ends in one of three verdicts. The verdict isn&rsquo;t a feeling: it follows from the findings that survive review, using the fixed rules below. The same rules apply to sellers and buyers, and to badges and full reports.</p>
+
+    <h2>The three verdicts</h2>
+    <div class="rules">
+      <div class="rule r"><img src="../assets/seal-red.svg" alt="Red seal" width="74" height="74"><div><h3>Red</h3><p><span class="if">If there is any Critical finding, three or more High findings, or the project does not build.</span> Something serious enough to settle before anyone buys. Red is never published as a badge.</p></div></div>
+      <div class="rule a"><img src="../assets/seal-amber.svg" alt="Amber seal" width="74" height="74"><div><h3>Amber</h3><p><span class="if">Otherwise, if there is any High finding, or four or more Medium findings.</span> Issues a buyer should know about, fix or price in. Every Amber badge carries a short note from us explaining that specific result.</p></div></div>
+      <div class="rule g"><img src="../assets/seal-green.svg" alt="Green seal" width="74" height="74"><div><h3>Green</h3><p><span class="if">Otherwise.</span> Nothing we found should change a buyer&rsquo;s decision. Green does not mean perfect: there can still be a few Medium and any number of Info findings.</p></div></div>
+    </div>
+    <p class="note" style="margin-top:14px">The rules are checked from the top: Red first, then Amber, then Green.</p>
+
+    <h2>What each severity means</h2>
+    <table class="sev">
+      <thead><tr><th>Severity</th><th>In plain language</th><th>Counts toward the verdict?</th></tr></thead>
+      <tbody>
+        <tr><td style="color:var(--red)">Critical</td><td>Could cause serious harm now, for example a live secret that gives access to production, or a severe vulnerability that an outsider can reach.</td><td>Yes</td></tr>
+        <tr><td style="color:var(--red)">High</td><td>A serious problem a buyer should fix or price in before closing, for example a reachable vulnerability rated high, or a licence that could stop the product being sold or relicensed.</td><td>Yes</td></tr>
+        <tr><td style="color:var(--amber)">Medium</td><td>A real but contained problem, worth fixing soon, for example an outdated dependency whose known flaw the product doesn&rsquo;t currently use, or no automated tests.</td><td>Yes</td></tr>
+        <tr><td style="color:var(--ink-3)">Info</td><td>Worth knowing, but not a risk to the deal on its own. Listed in an appendix.</td><td>No</td></tr>
+      </tbody>
+    </table>
+
+    <h2>How a finding&rsquo;s severity is set</h2>
+    <ol>
+      <li><b>Scanners find candidates.</b> Established open-source scanners check licences, secrets, known vulnerabilities, dependencies and code patterns. A finding starts at the severity of its source, such as the published advisory&rsquo;s rating.</li>
+      <li><b>We adjust for whether it can actually hurt.</b> A vulnerability reachable from the product&rsquo;s live requests keeps its severity. One in code that runs but isn&rsquo;t used, or is switched off, drops to Medium. Problems only in build tools or development-only packages drop to Info, and so do placeholder or example secrets.</li>
+      <li><b>An automated cross-check reviews each finding</b> against the evidence and marks it confirmed, flagged or rejected.</li>
+      <li><b>A person reviews every Critical and High finding</b> before it counts, and records a decision. On a full report, a person reviews every finding.</li>
+      <li><b>Rejected findings don&rsquo;t count.</b> They stay listed in the report&rsquo;s appendix, with the reason, so nothing disappears silently.</li>
+    </ol>
+    <p>Every finding that counts carries evidence anyone can check: a file and line, a commit, a published advisory or a build log. No evidence, no finding.</p>
+
+    <h2>What the criteria don&rsquo;t cover</h2>
+    <p>The verdict is about the source code at one commit, on one date: Python, JavaScript and TypeScript, their licences, security, dependency health, seller dependency, and whether the project builds and runs. It says nothing about revenue, customers, contracts, servers or the business, and it is not a guarantee, audit or certification. See the disclaimer on any <a href="../verified/sample/">verification page</a>.</p>
+
+    <h2>If these rules change</h2>
+    <p>We&rsquo;ll publish the new version here with its date. Every badge and report keeps the criteria version it was checked under.</p>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <img src="../assets/codian-logo-reverse.svg" alt="Codian" width="81" height="22">
+    <div>&copy; 2026 Codian &middot; <a href="mailto:lucas@getcodian.com">lucas@getcodian.com</a></div>
+  </div>
+</footer>
+</body>
+</html>

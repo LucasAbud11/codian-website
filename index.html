@@ -58,7 +58,7 @@
         <div class="bbody">
           <div class="prod">nextjs/saas-starter</div>
           <div class="vrow"><img src="assets/seal-amber.svg" alt="Amber seal" width="76" height="76"><div><div class="vword amber">Amber</div><div class="vsub">1 High and 5 Medium findings, disclosed</div></div></div>
-          <dl class="meta"><dt>Checked</dt><dd>2026-12-09</dd><dt>Commit</dt><dd>6e33e58b1e55</dd><dt>Valid until</dt><dd>2027-03-09 or next release</dd></dl>
+          <dl class="meta"><dt>Checked</dt><dd>2026-12-09</dd><dt>Commit</dt><dd>6e33e58b1e55</dd><dt>Valid until</dt><dd>2027-03-09</dd></dl>
           <ul class="mods">
             <li>Licences <span class="st clear">Clear</span></li>
             <li>Security <span class="st issue">Issue</span></li>
@@ -107,9 +107,10 @@
     <div class="head c">
       <div class="eyebrow">Three possible results</div>
       <h2>What happens with each verdict.</h2>
+      <p>The verdict follows fixed, published rules. <a href="criteria/">Read the verdict criteria</a>.</p>
     </div>
     <div class="outcomes">
-      <div class="oc g"><img src="assets/seal-green.svg" alt="Green seal" width="84" height="84" loading="lazy"><h3>Green</h3><p class="what">Badge, ready to publish</p><p>Nothing we found should worry a buyer. Your badge shows the date and commit checked, and is valid for 90 days or until your next release.</p></div>
+      <div class="oc g"><img src="assets/seal-green.svg" alt="Green seal" width="84" height="84" loading="lazy"><h3>Green</h3><p class="what">Badge, ready to publish</p><p>Nothing we found should worry a buyer. Your badge shows the date and commit checked, and is valid for 90 days from the check date.</p></div>
       <div class="oc a"><img src="assets/seal-amber.svg" alt="Amber seal" width="84" height="84" loading="lazy"><h3>Amber</h3><p class="what">Badge, with issues disclosed</p><p>Issues a buyer should know about, listed openly. Fix them before you publish, or publish as is. Being upfront builds more trust than looking perfect.</p></div>
       <div class="oc r"><img src="assets/seal-red.svg" alt="Red seal" width="84" height="84" loading="lazy"><h3>Red</h3><p class="what">Never published</p><p>Only you see it, with a private fix list. Fix the problems and get one free re-check within 30 days.</p></div>
     </div>
@@ -137,7 +138,7 @@
       <ul class="ticks">
         <li>The verdict, and a summary for each of the five areas</li>
         <li>The date and the exact commit we checked</li>
-        <li>Valid for 90 days or until your next release, whichever comes first</li>
+        <li>Valid for 90 days from the check date, then shown as expired</li>
         <li>No secrets, file paths or code are shown</li>
         <li>States plainly that you paid for it and couldn&rsquo;t edit the findings</li>
       </ul>
@@ -240,7 +241,7 @@
       <details><summary>You&rsquo;re paid by the seller. Why would a buyer trust it?</summary><p>Because you can&rsquo;t change what we find. The seller pays, but can&rsquo;t edit or excerpt the findings, and the badge says so. Every finding carries evidence a buyer&rsquo;s developer can check. If a badge is misused, for example shown after it expired or for a different version, we can withdraw it.</p></details>
       <details><summary>What happens to my code?</summary><p>We sign an NDA before we receive anything. The code is kept on one work computer, is never pushed to a code-hosting service, and is deleted within 7 days of delivery. We keep an anonymized summary of the findings (no code, no names) to improve our benchmarks.</p></details>
       <details><summary>Do you use AI?</summary><p>Yes, in one step. Scanners find the issues, then an AI model (Anthropic&rsquo;s Claude, through its commercial API) cross-checks each one, so short excerpts of the code are sent to Anthropic. Anthropic deletes API inputs and outputs within 30 days by default and does not train its models on them. A person reviews every serious finding.</p></details>
-      <details><summary>How long is a badge valid?</summary><p>90 days, or until you ship a new release, whichever comes first. It shows the date and the exact commit we checked, so buyers know which version it covers.</p></details>
+      <details><summary>How long is a badge valid?</summary><p>90 days from the check date. It shows the date and the exact commit we checked, so buyers know which version it covers. After 90 days the verification page shows it as expired, and it must come down from your listings.</p></details>
       <details><summary>What if we get Red?</summary><p>Nothing is published. You get a private fix list showing what to change and roughly how much work each item is. Fix it, and we re-check once for free within 30 days.</p></details>
       <details><summary>Which languages do you support?</summary><p>Python, JavaScript and TypeScript today. If your product uses something else, email us and we&rsquo;ll tell you honestly whether we can help.</p></details>
       <details><summary>Does this replace a buyer&rsquo;s due diligence?</summary><p>No. We only look at the code and what it depends on, not revenue, contracts or traffic. A badge is an independent opinion based on the evidence we found, not a warranty.</p></details>
@@ -263,7 +264,7 @@
 <footer>
   <div class="wrap">
     <img src="assets/codian-logo-reverse.svg" alt="Codian" width="81" height="22">
-    <div>&copy; 2026 Codian &middot; <a href="mailto:lucas@getcodian.com">lucas@getcodian.com</a> &middot; Set in Inter and Source Serif 4 (SIL Open Font License)</div>
+    <div>&copy; 2026 Codian &middot; <a href="mailto:lucas@getcodian.com">lucas@getcodian.com</a> &middot; <a href="criteria/">Verdict criteria</a> &middot; Set in Inter and Source Serif 4 (SIL Open Font License)</div>
   </div>
 </footer>
 
