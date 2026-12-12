@@ -416,3 +416,26 @@ footer{background:#000;border-color:var(--line)}
 @media (prefers-reduced-motion:reduce){.js [data-reveal]{opacity:1;transform:none;transition:none}.hstack .bcard,.hstack .page,.hero::after{animation:none}}
 .hero h1{letter-spacing:-.028em;font-size:clamp(44px,6.2vw,76px);line-height:1.02}
 h2{letter-spacing:-.02em}
+
+/* teardown page */
+.td .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:34px 0 8px}
+.td .stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px}
+.td .stat b{display:block;font-family:var(--serif);font-size:42px;line-height:1;color:#fff;letter-spacing:-.02em;margin-bottom:8px}
+.td .stat span{font-size:14px;color:var(--tx-2);line-height:1.4;display:block}
+.td .stat.hi{border-color:rgba(123,157,255,.45);box-shadow:0 0 0 1px rgba(123,157,255,.2) inset,0 12px 30px rgba(59,108,240,.18)}
+.td .stat.hi b{color:var(--blue-hi)}
+.td .find{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--r);border-radius:12px;padding:22px 24px;margin:0 0 16px}
+.td .find.low{border-left-color:var(--a)}
+.td .find h3{font-size:20px;margin:0 0 4px;color:#fff}
+.td .find .repo{font-family:var(--mono);font-size:12.5px;color:var(--tx-3);margin-bottom:12px}
+.td .find p{margin:0 0 12px}
+.td .find ul{margin:0;padding-left:20px;font-size:15px}
+.td .find li{margin:4px 0}
+.td .find .fix{color:var(--g);font-weight:600}
+.td .find .nv{color:var(--tx-3);font-size:14.5px}
+.td .sev td:first-child{font-weight:600;white-space:normal}
+.td .sev td code{color:var(--tx-2)}
+.td .wrong li{margin:6px 0}
+.td .about{margin-top:56px;border-top:1px solid var(--line);padding-top:24px;font-size:15px}
+@media (max-width:720px){.td .stats{grid-template-columns:1fr 1fr}.td .sev{font-size:14px}.td .sev th,.td .sev td{padding:10px 8px}}
+.crit .lede{color:var(--tx-2)}

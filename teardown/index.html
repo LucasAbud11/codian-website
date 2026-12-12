@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>48 Critical alerts, 3 reachable · A teardown of 10 SaaS starter templates · Codian</title>
+<meta name="description" content="We ran 10 popular open-source SaaS starter templates through a code check. Scanners raised 48 Critical alerts. A person read the code: 3 were reachable by a real user.">
+<link rel="canonical" href="https://getcodian.com/teardown/">
+<link rel="icon" href="../assets/codian-mark.svg" type="image/svg+xml">
+<meta property="og:title" content="48 Critical alerts. 3 a real user can reach.">
+<meta property="og:description" content="A teardown of 10 popular open-source SaaS starter templates, with a file, line and commit link for every finding.">
+<meta property="og:url" content="https://getcodian.com/teardown/">
+<meta property="og:type" content="article">
+<link rel="preload" href="../fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/BricolageGrotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#08090c">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a href="../" aria-label="Codian home"><img src="../assets/codian-logo-reverse.svg" alt="Codian" width="111" height="30"></a>
+    <nav aria-label="Main"><a href="../#how">How it works</a><a href="../#pricing">Pricing</a><a href="../verified/sample/">Sample badge</a><a class="btn btn-primary" href="mailto:lucas@getcodian.com?subject=Codian%20Verified">Get verified</a></nav>
+  </div>
+</header>
+<main class="crit td">
+  <div class="wrap">
+    <div class="eyebrow">Teardown &middot; 10 SaaS starter templates &middot; scanned 2026-12-11</div>
+    <h1>48 &ldquo;Critical&rdquo; alerts. 3 a real user can reach.</h1>
+    <p class="lede">Many small SaaS products start life as one of a handful of open-source starter templates. If you buy one, the code you inherit often looks a lot like these. So we ran ten of the most-starred starters through the same check we run on acquisition targets, and then a person read the code behind every Critical alert.</p>
+
+    <div class="stats">
+      <div class="stat" data-reveal style="--d:0s"><b>48</b><span>Critical alerts raised by the scanners</span></div>
+      <div class="stat hi" data-reveal style="--d:.06s"><b>3</b><span>reachable: the vulnerable code runs on user input</span></div>
+      <div class="stat" data-reveal style="--d:.12s"><b>1</b><span>reachable only under a narrow condition</span></div>
+      <div class="stat" data-reveal style="--d:.18s"><b>44</b><span>not reachable in the templates as shipped</span></div>
+    </div>
+    <p>The 44 were real advisories in features the templates don&rsquo;t switch on, in build tools, or in Windows-only code on apps that deploy to Linux, plus sample keys in example config files. A raw scanner report would have told you all ten templates were dangerous. Reading the code tells you which three things actually matter. That gap is the whole point of this write-up.</p>
+
+    <h2>What we scanned</h2>
+    <table class="sev">
+      <thead><tr><th>Template</th><th>Stars</th><th>Commit scanned</th></tr></thead>
+      <tbody>
+        <tr><td>fastapi/full-stack-fastapi-template</td><td>46.5K</td><td><a href="https://github.com/fastapi/full-stack-fastapi-template/tree/a79cf1cd4c4b3884b24a9361844726736ae423fb"><code>a79cf1c</code></a></td></tr>
+        <tr><td>kriasoft/react-starter-kit</td><td>23.7K</td><td><a href="https://github.com/kriasoft/react-starter-kit/tree/dbdb0d4991bbaae1671ff62180089f2733dd406a"><code>dbdb0d4</code></a></td></tr>
+        <tr><td>wasp-lang/open-saas (template/app)</td><td>16.6K</td><td><a href="https://github.com/wasp-lang/open-saas/tree/f1d7811e327d01e4bb12d6ffe26e37db045f4137"><code>f1d7811</code></a></td></tr>
+        <tr><td>nextjs/saas-starter</td><td>16.3K</td><td><a href="https://github.com/nextjs/saas-starter/tree/6e33e58b1e553a41fe22e6b941a7229a002de361"><code>6e33e58</code></a></td></tr>
+        <tr><td>cookiecutter/cookiecutter-django (default options)</td><td>13.6K</td><td><a href="https://github.com/cookiecutter/cookiecutter-django/tree/5aeda3c3414c515336c9688b3bde9d374554e42a"><code>5aeda3c</code></a></td></tr>
+        <tr><td>vercel/nextjs-subscription-payments (archived)</td><td>7.7K</td><td><a href="https://github.com/vercel/nextjs-subscription-payments/tree/bdd0813206e47e6b218d42f15a7976c8a0d3c3eb"><code>bdd0813</code></a></td></tr>
+        <tr><td>ixartz/SaaS-Boilerplate</td><td>7.5K</td><td><a href="https://github.com/ixartz/SaaS-Boilerplate/tree/e3952a7ed5b0ef172ac4363c4644b8c334d1094b"><code>e3952a7</code></a></td></tr>
+        <tr><td>boxyhq/saas-starter-kit</td><td>5.0K</td><td><a href="https://github.com/boxyhq/saas-starter-kit/tree/abc9b686823cbfb4973c79bc36fea37a3244be6c"><code>abc9b68</code></a></td></tr>
+        <tr><td>apptension/saas-boilerplate</td><td>3.0K</td><td><a href="https://github.com/apptension/saas-boilerplate/tree/b142a79201f52fa6077964fd7072979a1cd1fb37"><code>b142a79</code></a></td></tr>
+        <tr><td>mickasmt/next-saas-stripe-starter</td><td>3.0K</td><td><a href="https://github.com/mickasmt/next-saas-stripe-starter/tree/c6df229ae73c207e87356d5e592779c511a9b56d"><code>c6df229</code></a></td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:12px">Stars as of December 11, 2026. vercel/nextjs-subscription-payments was archived by its owner in January 2025, so it will not receive fixes. We are not publishing a score per template: these are starting points, not businesses, and nobody should judge a maintainer by a lockfile that ages the day it is committed.</p>
+
+    <h2>The 3 reachable findings</h2>
+
+    <div class="find" data-reveal>
+      <h3>1. Profile-picture uploads go through a known image-decoder bug</h3>
+      <div class="repo">apptension/saas-boilerplate &middot; Pillow 9.5.0</div>
+      <p>When a signed-in user uploads a profile picture, the server opens and shrinks it with Pillow 9.5.0, an image library with a known memory-corruption bug in its JPEG decoder. The advisory names <code>thumbnail()</code> as the trigger, and that is the exact call the app makes.</p>
+      <ul>
+        <li>Advisory: <a href="https://github.com/advisories/GHSA-8g5g-8vmr-9782">GHSA-8g5g-8vmr-9782</a>, CVSS 9.8</li>
+        <li>The call: <a href="https://github.com/apptension/saas-boilerplate/blob/b142a79201f52fa6077964fd7072979a1cd1fb37/packages/backend/common/models.py#L13-L14">common/models.py#L13-L14</a>, run on save at <a href="https://github.com/apptension/saas-boilerplate/blob/b142a79201f52fa6077964fd7072979a1cd1fb37/packages/backend/common/models.py#L33">#L33</a></li>
+        <li>The avatar field: <a href="https://github.com/apptension/saas-boilerplate/blob/b142a79201f52fa6077964fd7072979a1cd1fb37/packages/backend/apps/users/models.py#L80-L81">apps/users/models.py#L80-L81</a></li>
+        <li>The pinned version: <a href="https://github.com/apptension/saas-boilerplate/blob/b142a79201f52fa6077964fd7072979a1cd1fb37/packages/backend/uv.lock#L2543">uv.lock#L2543</a></li>
+        <li class="fix">Fixed in Pillow 13.0.0.</li>
+        <li class="nv">Not verified: the overflow needs libjpeg-turbo 3.x, and we did not confirm which version this install links against.</li>
+      </ul>
+    </div>
+
+    <div class="find" data-reveal>
+      <h3>2. Magic-link sign-in can be fooled by a look-alike email</h3>
+      <div class="repo">boxyhq/saas-starter-kit &middot; next-auth 4.24.13</div>
+      <p>The passwordless email sign-in uses next-auth 4.24.13, which can be tricked with a look-alike &ldquo;@&rdquo; character, so a sign-in link might go to someone other than the account owner. Magic-link sign-in is a public page; no login is needed to reach it.</p>
+      <ul>
+        <li>Advisory: <a href="https://github.com/advisories/GHSA-7rqj-j65f-68wh">GHSA-7rqj-j65f-68wh</a>, CVSS 9.1</li>
+        <li>The email provider is enabled: <a href="https://github.com/boxyhq/saas-starter-kit/blob/abc9b686823cbfb4973c79bc36fea37a3244be6c/lib/nextAuth.ts#L219">lib/nextAuth.ts#L219</a> (imported at <a href="https://github.com/boxyhq/saas-starter-kit/blob/abc9b686823cbfb4973c79bc36fea37a3244be6c/lib/nextAuth.ts#L9">#L9</a>)</li>
+        <li>The pinned version: <a href="https://github.com/boxyhq/saas-starter-kit/blob/abc9b686823cbfb4973c79bc36fea37a3244be6c/package.json#L51">package.json#L51</a></li>
+        <li class="fix">Fixed in next-auth 4.24.15.</li>
+        <li class="nv">Not verified: whether the link is actually misdelivered depends on the mail provider normalizing Unicode addresses. We did not send test mail.</li>
+      </ul>
+    </div>
+
+    <div class="find low" data-reveal>
+      <h3>3. Anyone can skip the middleware (low impact here)</h3>
+      <div class="repo">vercel/nextjs-subscription-payments &middot; Next.js 14.2.3 &middot; archived</div>
+      <p>Next.js 14.2.3 lets anyone skip the app&rsquo;s middleware with one request header. Here the middleware only refreshes the login session and blocks nothing, so the real-world impact is low. It is worth knowing because the template is archived, and a copy of it will never get the fix on its own.</p>
+      <ul>
+        <li>Advisory: <a href="https://github.com/advisories/GHSA-f82v-jwr5-mffw">GHSA-f82v-jwr5-mffw</a> (CVE-2025-29927), CVSS 9.1</li>
+        <li>Middleware runs on every route: <a href="https://github.com/vercel/nextjs-subscription-payments/blob/bdd0813206e47e6b218d42f15a7976c8a0d3c3eb/middleware.ts#L4-L9">middleware.ts#L4-L9</a></li>
+        <li>It only refreshes the session: <a href="https://github.com/vercel/nextjs-subscription-payments/blob/bdd0813206e47e6b218d42f15a7976c8a0d3c3eb/utils/supabase/middleware.ts#L71">utils/supabase/middleware.ts#L71</a></li>
+        <li>The pinned version: <a href="https://github.com/vercel/nextjs-subscription-payments/blob/bdd0813206e47e6b218d42f15a7976c8a0d3c3eb/package.json#L33">package.json#L33</a></li>
+        <li class="fix">Fixed in Next.js 14.2.25.</li>
+        <li class="nv">The same version carries 37 other Next.js advisories; clearing all of them needs 15.5.28 or later.</li>
+      </ul>
+    </div>
+
+    <h2>The conditional one</h2>
+    <div class="find low" data-reveal>
+      <h3>The image resizer could run attacker code, but only from two named hosts</h3>
+      <div class="repo">boxyhq/saas-starter-kit &middot; Next.js 15.5.14 with sharp 0.34.5</div>
+      <p>The image resizer could run an attacker&rsquo;s code if fed a booby-trapped image (<a href="https://github.com/advisories/GHSA-2464-fhr4-w9xw">GHSA-2464-fhr4-w9xw</a>, CVSS 9.5). But it only fetches images from boxyhq.com and files.stripe.com (<a href="https://github.com/boxyhq/saas-starter-kit/blob/abc9b686823cbfb4973c79bc36fea37a3244be6c/next.config.js#L8-L18">next.config.js#L8-L18</a>), so an attacker would need to plant a file on one of them.</p>
+      <ul><li class="fix">Fixed in Next.js 15.5.28, or sharp 0.35.5.</li></ul>
+    </div>
+
+    <h2>The 44 that don&rsquo;t reach a user</h2>
+    <p>All of these are real, published advisories. None of them runs on user input in these templates as shipped:</p>
+    <ul>
+      <li><b>Command injection in cross-spawn, in 7 of 10 templates.</b> It only affects Windows machines spawning batch files, and it sits in build tooling. These apps deploy to Linux.</li>
+      <li><b>A Django permission bug in one admin feature</b> (apptension). The app has no admin classes of that type.</li>
+      <li><b>An account-takeover bug in better-auth&rsquo;s magic-link plugin</b> (mickasmt, kriasoft). The plugin is not switched on.</li>
+      <li><b>A code-execution bug in the Next.js image resizer</b> (mickasmt). The app only resizes its own images; no outside sources are allowed.</li>
+      <li><b>A middleware skip in Sentry&rsquo;s tunnel route</b> (ixartz). There are no pages under that path.</li>
+      <li><b>A DNS-spoofing bug in the MongoDB driver</b> (boxyhq). It arrives through an add-on; the template uses Postgres.</li>
+      <li><b>Sample and demo keys in example config files</b>, flagged as secrets. None was a live credential, and we are not reproducing any of them.</li>
+    </ul>
+    <p>Each of these deserves an upgrade at some point. None is a reason to walk away from a deal, and a buyer who sees them in a raw scanner dump without context will worry about the wrong things.</p>
+
+    <h2>If you&rsquo;re buying a SaaS built on a template</h2>
+    <ol>
+      <li><b>Ask which template and which commit it started from.</b> Most advisories are inherited, not written by the seller.</li>
+      <li><b>Don&rsquo;t count CVEs. Ask which ones run on user input.</b> Three out of 48 is a typical ratio, not an outlier.</li>
+      <li><b>Check whether the template is still maintained.</b> One of these ten is archived.</li>
+      <li><b>Ask when dependencies were last upgraded.</b> A pinned lockfile goes stale the week it&rsquo;s committed.</li>
+    </ol>
+
+    <h2>What our engine got wrong</h2>
+    <p>We&rsquo;d rather you hear this from us. Running ten real templates exposed gaps in our own pipeline:</p>
+    <ul class="wrong">
+      <li><b>No bun support.</b> Two templates use bun. Our build step failed on them and scored it as a failed build. That is our gap, not theirs.</li>
+      <li><b>No Wasp support.</b> open-saas is generated by the Wasp CLI and ships no lockfile, so our dependency scan checked 0 of its 51 packages. Its result is incomplete.</li>
+      <li><b>A monorepo crash.</b> async-labs/saas pins two versions of the same package, and our pipeline crashed on it. We replaced it with kriasoft/react-starter-kit.</li>
+      <li><b>Platform-blind severity.</b> Windows-only advisories were rated Critical on apps that deploy to Linux.</li>
+      <li><b>Sample keys rated Critical.</b> Demo keys in example files started at the top severity. A person downgraded every one.</li>
+      <li><b>One license misread.</b> A package that is dual-licensed was flagged as strong copyleft.</li>
+      <li><b>Shallow clones.</b> We cloned only the latest commit, so history checks (old secrets, single-maintainer risk) weren&rsquo;t meaningful here.</li>
+    </ul>
+    <p>All of these are on our fix list. They&rsquo;re also why a person reviews every Critical and High finding before a Codian report goes out.</p>
+
+    <h2>How we did it</h2>
+    <p>Each template was cloned at the commit linked above. Open-source scanners (osv-scanner, gitleaks, Bandit, eslint-plugin-security, ScanCode) found every candidate, and we tried to install, build and test each project in a sandbox. An automated cross-check sorted the results. Then a person read the source at the pinned commit for every Critical alert and decided whether a real user could reach it. Every claim above links to a file and line, so you can check it yourself.</p>
+
+    <h2>Disclosure</h2>
+    <p>Every finding here is a published advisory in a third-party package. We found no vulnerabilities in the templates&rsquo; own code. Before publishing, we notified apptension by email and boxyhq through a GitHub issue. The vercel template is archived.</p>
+
+    <div class="about">
+      <p><b style="color:#fff">About Codian.</b> Codian checks the code of small SaaS businesses before they are bought or listed for sale. Every finding comes with evidence you can verify: a file and line, a commit, or an advisory. See <a href="../criteria/">how we decide Green, Amber and Red</a>, or write to <a href="mailto:lucas@getcodian.com">lucas@getcodian.com</a>.</p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <img src="../assets/codian-logo-reverse.svg" alt="Codian" width="81" height="22">
+    <div>&copy; 2026 Codian &middot; <a href="mailto:lucas@getcodian.com">lucas@getcodian.com</a> &middot; <a href="../criteria/">Verdict criteria</a> &middot; <a href="./">Teardown</a></div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
